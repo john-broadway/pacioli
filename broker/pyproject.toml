@@ -107,7 +107,7 @@ rest = ["uvicorn>=0.20,<1", "anyio>=3.4,<5"]
 a2a = [
     "a2a-sdk[signing,http-server]>=1.1,<2",
     "uvicorn>=0.20,<1",
-    "cryptography>=50,<51",   # >=50: PYSEC-2026-3552 fixed in 50.0.0. RAISE this floor when the
+    "cryptography>=50,<52",   # >=50: PYSEC-2026-3552 fixed in 50.0.0. RAISE this floor when the
                               # next advisory lands; never lower it to solve a resolution problem.
     "anyio>=3.4,<5",          # `anyio.to_thread.run_sync`. Floor matches mcp's and `[rest]`'s.
     "starlette>=0.20,<2",     # `Starlette`, `JSONResponse`, `Route`, used to build routes we hand
