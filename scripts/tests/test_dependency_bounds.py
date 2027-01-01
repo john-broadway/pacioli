@@ -111,8 +111,10 @@ def _admits(spec: SpecifierSet, version: str) -> bool:
 #   cryptography  50.x and 51.x BOTH proven 2027-01-01. `pacioli[server,a2a]` installed fresh on
 #              py3.13 resolved cryptography 51.0.1: the whole broker suite green (3568 passed,
 #              6 skipped), the 24 signing tests among them, which import `cryptography` directly
-#              (EC keys and serialization). The same 24 green at 50.0.1. 51's own changelog
-#              touches nothing `a2a.py` uses (read 2027-01-01).
+#              (EC keys and serialization). The same 24 green at 50.0.1. 51's changelog (read
+#              2027-01-01) changes `load_pem_private_key`, which `a2a.py` calls, only by
+#              accepting PKCS8 version 2 and refusing a malformed encrypted PEM; neither
+#              breaks the door, which still refuses any key that is not P-256.
 SUPPORTED_MAJORS: dict[str, int] = {"mcp": 2, "starlette": 1, "anyio": 4, "cryptography": 51}
 
 

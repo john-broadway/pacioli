@@ -95,7 +95,7 @@ rest = ["uvicorn>=0.20,<1", "anyio>=3.4,<5"]
 #   requirement satisfied by accident, in a neighbouring extra, invisible to CI because CI
 #   installs `.[server,a2a]` together.
 #   `cryptography` is capped like everything else. 0.37.1 left it uncapped and justified that as a
-#   proximo lesson; proximo in fact caps it at `<51` and guards the floor separately, and the
+#   proximo lesson; proximo at the time capped it at `<51` and guards the floor separately, and the
 #   standing rule is bound the major THEN widen promptly when an advisory lands. Widening on an
 #   advisory is a release we can make in an hour. An unbounded major is a break we cannot see.
 #   The last three are imported DIRECTLY by `a2a.py` and were declared by nobody in this file:
@@ -103,7 +103,7 @@ rest = ["uvicorn>=0.20,<1", "anyio>=3.4,<5"]
 #   this whole block exists to close, sitting inside the block. Found 2026-08-24 by
 #   `scripts/tests/test_declared_imports.py`, which exists because the bounds gate reads
 #   declarations and so is structurally blind to a dependency nobody declared. Every ceiling below
-#   is the highest published major, read 2026-08-24.
+#   is the highest published major, read 2026-08-24 (`cryptography`: read 2027-01-01).
 a2a = [
     "a2a-sdk[signing,http-server]>=1.1,<2",
     "uvicorn>=0.20,<1",
