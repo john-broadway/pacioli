@@ -108,7 +108,12 @@ def _admits(spec: SpecifierSet, version: str) -> bool:
 #              EXERCISED, not merely green: hiding the installed `starlette` package turns 27 of
 #              those 76 red. A suite that never reaches a dependency proves nothing about which
 #              version of it is installed.
-SUPPORTED_MAJORS: dict[str, int] = {"mcp": 2, "starlette": 1, "anyio": 4}
+#   cryptography  50.x and 51.x BOTH proven 2027-01-01. `pacioli[server,a2a]` installed fresh on
+#              py3.13 resolved cryptography 51.0.1: the whole broker suite green (3568 passed,
+#              6 skipped), the 24 signing tests among them, which import `cryptography` directly
+#              (EC keys and serialization). The same 24 green at 50.0.1. 51's own changelog
+#              touches nothing `a2a.py` uses (read 2027-01-01).
+SUPPORTED_MAJORS: dict[str, int] = {"mcp": 2, "starlette": 1, "anyio": 4, "cryptography": 51}
 
 
 # The LOWEST version of each dependency measured GREEN, on a real resolution, with the door driven.
@@ -285,6 +290,20 @@ def test_the_a2a_extra_declares_the_extra_that_carries_starlette():
     assert not missing, (
         "a2a-sdk must be requested with the 'http-server' extra, which is what supplies starlette "
         "and sse-starlette to the A2A door:\n  " + "\n  ".join(missing))
+
+
+def test_the_cryptography_range_admits_both_proven_majors_and_excludes_the_next():
+    """Both directions, as for mcp: a re-narrowing to `<51` would drop a proven major and no
+    ceiling test would notice; a widening to `<53` would admit a major nobody has run."""
+    specs = [(p, w, s) for p, w, r in _runtime_requirements()
+             for n, s in [_spec_of(r)] if n == "cryptography"]
+    assert specs, "cryptography is the A2A door's signing dependency; it must stay declared"
+    for p, w, s in specs:
+        assert _admits(s, "50.0.0"), f"{p}/{w} no longer admits cryptography 50.x, proven"
+        assert _admits(s, "51.0.1"), f"{p}/{w} no longer admits cryptography 51.x, proven"
+        assert not _admits(s, "52.0.0"), f"{p}/{w} admits cryptography 52.0.0, an unknown major"
+        assert not _admits(s, "52.0.0rc1"), (
+            f"{p}/{w} admits a prerelease of cryptography 52.0.0, an unknown major")
 
 
 def test_the_cryptography_floor_excludes_the_advisory_range():

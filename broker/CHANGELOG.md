@@ -20,6 +20,9 @@ The version heading is written at release classification. Content, in landing or
   `received_amount` in its place. A new test reads every supported doctype's list fields against
   the vendor's DocType JSON (set `PACIOLI_ERPNEXT_REFS` and `PACIOLI_FRAPPE_REFS`, else it skips
   and says so); across all 51 doctypes this was the only one asking for a field it lacks.
+- **`pacioli[a2a]` now admits `cryptography` 51** (`>=50,<52`, was `<51`). Proven first: a fresh
+  install resolved 51.0.1 and the whole broker suite passed on it, the signing tests among them;
+  50.x stays admitted and proven. The advisory floor (`>=50`, PYSEC-2026-3552) does not move.
 
 ## 0.40.1 - 2026-09-08 - doctor reads roles from the floor
 
